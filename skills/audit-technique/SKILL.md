@@ -50,10 +50,17 @@ pas sur quelques pages vues du dehors. Puis s'arrêter.
 4. **`maillage`** : pages orphelines (aucun lien entrant = invisibles pour Google), pages
    trop profondes (> 3-4 clics de la home = mal crawlées).
 5. **`sitemap`** : écarts sitemap ↔ crawl (pages au sitemap introuvables au crawl, pages
-   crawlées absentes du sitemap).
+   crawlées absentes du sitemap). Si la Search Console est connectée,
+   `get_search_console_sitemaps` donne le côté Google : sitemaps soumis, date du dernier
+   téléchargement, `errors` et `warnings`, et `contents.submitted` (URLs déclarées). Ne pas
+   lire `contents.indexed`, déprécié par Google et souvent à 0 : l'indexation se vérifie
+   avec `inspect_url` sur les pages qui comptent. Un sitemap jamais soumis ou en erreur se
+   signale ici.
 
 Pour les pages critiques ou les cas ambigus, `get_page_details` (une page précise) et
-`inspect_url` (statut d'indexation Google réel) confirment avant d'affirmer.
+`inspect_url` (statut d'indexation Google réel ; `language_code: fr-FR` pour les messages
+de Google en français) confirment avant d'affirmer. Quota de 2 000 inspections par jour
+et par propriété : inspecter les pages qui comptent, pas tout le site.
 
 ## Étape 3 — Diagnostiquer et prioriser
 

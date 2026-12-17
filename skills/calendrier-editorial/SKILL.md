@@ -37,15 +37,21 @@ profondeur, préparer une saison) ; le marché (locale). Confirmer le domaine.
 
 ## Étape 2 — Rassembler la matière
 
-1. `get_search_queries` (domaine, limit élevée) — la demande réelle : requêtes, volumes
-   relatifs (impressions), positions. C'est le vivier de sujets ET la mesure de ce qui
-   vaut la peine.
+1. `get_search_queries` (domaine, `limit` 500 ; au-delà, la réponse dépasse le plafond de
+   60 000 caractères, lire la suite avec `explore_search_console` et `start_row`) : la
+   demande réelle, requêtes, volumes relatifs (impressions), positions. Pour la
+   saisonnalité d'un sujet précis : `explore_search_console` (dimension `date`,
+   `filter_query` + `filter_query_operator: contains`, 16 mois). C'est le vivier de sujets
+   ET la mesure de ce qui vaut la peine.
 2. `get_clusters_data` — les cocons : lesquels sont bien couverts, lesquels ont des
    **trous** (thématique amorcée mais incomplète = terrain le plus fertile). Un cluster à
    moitié construit rend chaque nouvel article plus efficace que dix articles isolés.
-3. `get_analytics_history` (domaine, mensuel + quotidien) — la **saisonnalité** : quand le
-   trafic du site monte et descend. Croiser avec le calendrier réel (un fleuriste publie
-   sur la Saint-Valentin en décembre, pas en février). C'est ce qui détermine les DATES.
+3. `get_analytics_history` (domaine, `start_date` jusqu'à 16 mois en arrière) : la
+   **saisonnalité**, quand le trafic du site monte et descend. La sortie est quotidienne
+   (`daily_gsc`, `daily_ga4`) : additionner les jours par mois ici pour la courbe
+   mensuelle. Réponse plafonnée à 60 000 caractères : appeler par tranches de 6 mois au
+   plus. Croiser avec le calendrier réel (un fleuriste publie sur la Saint-Valentin en
+   décembre, pas en février). C'est ce qui détermine les DATES.
 4. `get_link_map` — les pages fortes existantes, futures sources de liens vers les nouveaux
    contenus, et la structure des cocons à renforcer.
 5. Optionnel, sur 3-5 sujets prioritaires seulement (coûte des crédits) : `get_serp` pour

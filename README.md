@@ -78,11 +78,28 @@ inside the cockpit. The free skills below work even without an account.
 
 ## What the MCP server exposes
 
-~30 read-only tools across the SEO cockpit: crawl (overview, pages, issues, audit,
-clusters), **Google Search Console** queries and history, **GA4** analytics, **live SERP**
-and rank tracking, semantic clusters, and the internal-link map — plus
-propose-only actions (internal links, on-page fixes) that land in the cockpit for human
-validation.
+About 55 tools across the SEO cockpit, mostly read-only:
+
+- **Crawl**: sites, crawl history, overview, pages, page details, raw sections, crawl
+  comparison, 301 redirect plan.
+- **Google Search Console**, read live from Google and returned as Google gives them
+  (up to 16 months): queries, free exploration (several dimensions, filters with
+  operators, country / device / branded filters, search types, `generativeAi` scope for
+  Google's AI features, pagination), daily history, submitted sitemaps, covering
+  properties, URL inspection.
+- **GA4**, read live from Google: daily history, free exploration (plus a raw Data API
+  mode: pivots, cohorts, batches), realtime, funnels, available dimensions and metrics,
+  property configuration.
+- **Keywords and SERP**: live SERP, on-demand positions, rank tracking and groups,
+  Keyword Planner metrics, any domain's keywords and content gap, opportunities,
+  cannibalisation, content decay, backlinks.
+- **Clusters, internal linking, editor, redesign projects, exclusions.**
+
+Write actions only prepare work in the cockpit (internal-link proposals, on-page fixes,
+redesign decisions, keyword tracking, crawl requests): nothing is applied to the live
+site. Search Console and raw GA4 responses above 60,000 characters are refused rather than
+truncated: lower `limit` and page with `start_row` (explore_search_console), or split the
+date range (get_analytics_history).
 
 - Free plan: crawl, audit, editor, clusters.
 - Pro / Agency plans: Search Console, live SERP, positions, analytics, internal-linking

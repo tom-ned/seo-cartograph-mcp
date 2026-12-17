@@ -30,6 +30,9 @@ L'URL exacte est nécessaire. Puis :
 1. `get_search_queries` (domaine, url de la page) — ce qu'elle rapporte VRAIMENT : requêtes,
    clics, impressions, positions. Une page sans impressions ne rapporte rien ; une page à
    fortes impressions et faibles clics a un problème d'habillage, pas d'existence.
+   Défaut : 28 jours. Pour juger « zéro impression depuis des mois », élargir
+   (`start_date` jusqu'à 16 mois) ou lire la courbe de la page avec
+   `explore_search_console` (dimension `date`, `filter_page` = l'URL).
 2. `get_page_details` — sa santé technique : statut, balises, contenu, erreurs.
 3. `get_page_link_context` — son rôle dans le maillage : liens entrants (est-elle
    soutenue ou orpheline ?), sortants, cocon d'appartenance, et surtout les **pages

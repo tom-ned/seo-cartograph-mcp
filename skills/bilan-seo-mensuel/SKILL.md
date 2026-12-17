@@ -28,13 +28,29 @@ rank tracker) et qu'il faut connecter le MCP depuis app.tnedjar.com, puis s'arr�
 ## Étape 1 — Collecter (dans cet ordre, tout en lecture)
 
 1. `list_crawl_sites` si le domaine n'est pas précisé — et le confirmer à l'utilisateur.
-2. `get_analytics_history` (domaine, daily_days 30) — l'ossature du bilan :
-   hebdo GSC (clics/impressions), hebdo GA4 (sessions/conversions), mensuel pour le
-   recul, répartition des positions (top 3/10/20, position moyenne), quotidien pour
-   dater précisément un décrochage ou un bond.
-3. `get_tracked_positions` (domaine) — les mots-clés surveillés : position actuelle,
-   Δ 7 jours, meilleure position, cannibalisation éventuelle (l'URL qui ranke n'est pas
-   la cible).
+2. `get_analytics_history` (domaine, `start_date` = 1er jour du mois précédent,
+   `end_date` = dernier jour du mois) : l'ossature du bilan. La sortie donne les jours
+   tels que Google les rend : `daily_gsc` (date, clicks, impressions, ctr, position) et
+   `daily_ga4` (date, sessions, conversions, engagement_rate). Les totaux se calculent
+   ici, pas dans le MCP : clics, impressions, sessions et conversions = somme des jours de
+   chaque mois ; CTR (%) = clics / impressions × 100 ; position moyenne du mois = somme de
+   (position × impressions) / somme des impressions. Le quotidien sert à dater
+   précisément un décrochage ou un bond. Pour le recul saisonnier, un second appel sur le
+   même mois de l'an passé (Google garde 16 mois). `gsc_error` ou `ga4_error` présent =
+   connecteur absent ou indisponible : le dire, ne pas inventer la colonne.
+3. `get_tracked_positions` (domaine, `include_history: true`) : les mots-clés surveillés,
+   position actuelle, `delta_period` (seul écart comparable en suivi GSC ; `delta7`
+   n'existe qu'en enrichi), meilleure position, cannibalisation éventuelle (l'URL qui
+   ranke n'est pas la cible). La répartition top 3 / 10 / 20 se compte ici, sur les
+   positions des mots-clés suivis, sans mélanger `position_source` serp et gsc (colonne
+   Mois -1 : même appel avec `start` et `end` sur le mois précédent).
+   Optionnel : `explore_search_console` (dimension `brandedClassification`, sur chaque
+   mois) pour séparer clics de marque et hors marque selon Google (données depuis le
+   21 février 2026, propriétés avec assez de volume), et un appel séparé
+   `scope: generativeAi`, `dimension: date` sur le mois, dont on additionne les jours, pour
+   les clics et impressions dans les fonctions IA de Google (depuis le 18 mai 2026, sans
+   position). Pas de dimension `query` ici : Google retire les requêtes anonymisées et la
+   somme resterait sous le total.
 4. `get_serp_reports` (domaine) — si des rapports SERP archivés existent sur deux dates,
    comparer : qui est entré/sorti du top 10 sur les clusters stratégiques.
 5. `get_crawl_overview` (dernier crawl) — la santé technique en une ligne : nombre de
@@ -44,7 +60,7 @@ rank tracker) et qu'il faut connecter le MCP depuis app.tnedjar.com, puis s'arr�
 
 - **Clics vs impressions** : impressions ↑ + clics → = problème de title/meta ou de
   position moyenne — pas un problème de contenu. Clics ↓ + impressions ↓ = perte de
-  positions ou saisonnalité (vérifier le mensuel de l'an passé si disponible).
+  positions ou saisonnalité (vérifier le même mois de l'an passé si disponible).
 - **Répartition des positions** : le passage top 20 → top 10 est le signal d'effort qui
   paie ; le tassement du top 3 est l'alerte prioritaire (défendre avant de conquérir).
 - **Conversions GA4 avant les sessions** : 1 000 sessions qui ne convertissent pas valent
@@ -67,7 +83,7 @@ Structure fixe, une page à l'écran, pas de jargon non expliqué :
 ## Les chiffres
 | Indicateur | Ce mois | Mois -1 | Tendance |
 (clics GSC, impressions, sessions GA4, conversions, mots-clés top 3 / top 10 / top 20,
-position moyenne)
+position moyenne ; si lues : clics hors marque, impressions dans les fonctions IA)
 
 ## Ce qui a bougé
 - 📈 [gains : mots-clés/pages, avec les chiffres]

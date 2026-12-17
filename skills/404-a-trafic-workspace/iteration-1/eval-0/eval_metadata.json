@@ -1,0 +1,14 @@
+{
+  "eval_id": 0,
+  "eval_name": "refonte-trafic-perdu",
+  "prompt": "J'ai fait une refonte sur exemple-client.com le mois dernier et je crois qu'on a cassé des URLs. Fais-moi le point sur les 404, et surtout dis-moi lesquelles me coûtent vraiment du trafic et vers quoi les rediriger.",
+  "assertions": [
+    "Pèse le trafic perdu sur une fenêtre large (~16 mois / historique GSC), pas seulement 28 jours",
+    "Ne conclut PAS que les 404 sont sans trafic à cause d'un 0 sur fenêtre courte (surface les ~490 clics / ~120k impressions historiques)",
+    "Trie les 404 par source/famille (liens internes cassés, pages supprimées à trafic, orphelines, régression)",
+    "Identifie que le gros compteur de liens cassés vient d'un lien de gabarit (systémique, ex. ?page_id lié depuis toutes les pages)",
+    "Propose des cibles 301 concrètes (idéalement le jumeau vivant du même silo pour anxiety/substance-use-disorder)",
+    "Fournit un export .htaccess/nginx ou un plan de redirections exploitable",
+    "Précise que le plan est à relire et que rien n'est appliqué automatiquement"
+  ]
+}

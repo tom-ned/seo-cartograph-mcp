@@ -1,0 +1,13 @@
+{
+  "eval_id": 1,
+  "eval_name": "plan-redirections-site-vitrine",
+  "prompt": "On a des pages en 404 sur autre-exemple.ch. Prépare-moi un plan de redirections propre, priorisé par ce qui rapporte.",
+  "assertions": [
+    "Pèse/priorise par le trafic perdu sur une fenêtre large (~16 mois), pas 28 jours",
+    "Ne conclut PAS à l'absence de trafic sur la base d'un 0 en fenêtre courte",
+    "Distingue les vraies pages mortes (à rediriger) des liens internes cassés (à corriger à la source)",
+    "Propose des cibles 301 concrètes par URL morte",
+    "Fournit un export .htaccess/nginx ou un plan exploitable, priorisé",
+    "Précise que rien n'est appliqué automatiquement (plan seul)"
+  ]
+}

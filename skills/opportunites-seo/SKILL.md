@@ -26,9 +26,13 @@ réelles du site et inviter à connecter le MCP (app.tnedjar.com), puis s'arrêt
 
 ## Étape 1 — Collecter
 
-1. `get_search_queries` (domaine, limit 500+) — la matière première : chaque requête avec
-   clics, impressions, CTR et position réelle.
-2. `get_tracked_positions` — les mots-clés déjà suivis (cannibalisations signalées).
+1. `get_search_queries` (domaine, `limit` 500, 28 jours par défaut) : la matière première,
+   chaque requête avec clics, impressions, CTR et position telles que Google les rend.
+   Au-delà de ~500 lignes la réponse dépasse le plafond de 60 000 caractères : lire la
+   suite avec `explore_search_console` (dimension `query`, `start_row`).
+2. `get_tracked_positions` : les mots-clés déjà suivis (cannibalisations signalées).
+   Pour le gisement 4, `get_cannibalisation` donne les couples requête × page en conflit,
+   l'alternance d'abord.
 3. `get_clusters_data` — pour rattacher chaque opportunité à son cocon (une opportunité
    isolée se traite mal ; en grappe, un chantier de maillage la porte).
 4. `get_serp_credits` puis, sur les 3-5 requêtes les plus prometteuses seulement,

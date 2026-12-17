@@ -61,7 +61,7 @@ C'est la base : ce que le crawl a rencontré en suivant les liens du site.
   d'une page vivante se **corrige à la source** (on répare le lien), il ne se redirige pas.
 - `get_crawl_data` section `issues` et `crawl_audit` : les 404 agrégées par type, pour
   repérer le systémique (un gabarit qui génère une URL morte sur des centaines de pages).
-- `list_crawl_pages` filtré sur le statut 404/410 : la liste des pages elles-mêmes en erreur.
+- `list_crawl_pages` avec `status: 400` (la tranche 4xx) : la liste des pages elles-mêmes en erreur.
 
 ### 2. Le trafic perdu par page (pour pondérer) — sur une fenêtre LARGE
 
@@ -71,14 +71,17 @@ arrière et lire les CLICS cumulés de chaque URL morte : c'est le trafic réell
 celui qu'une fenêtre courte efface.
 
 - `explore_search_console` (dimension `page`, `start_date` ~16 mois) : le registre historique
-  clics/impressions par page. La sortie peut être volumineuse (des milliers de pages) et être
-  écrite dans un fichier ; croiser localement les chemins morts contre ce registre.
+  clics/impressions par page. Une réponse au-delà de 60 000 caractères est refusée : lire par
+  pages de ~300 lignes (`limit` 300, puis `start_row` 300, 600…), ou restreindre à une
+  section (`filter_page` + `filter_page_operator: contains`). Écrire les lignes dans un
+  fichier et croiser localement les chemins morts contre ce registre.
 - `get_search_queries` (paramètre `url`) : les requêtes réelles d'une URL précise, utile pour
   comprendre CE que la page captait avant de mourir (et donc vers quoi la rediriger).
-- Piège à connaître sur `build_redirect_plan` et `compare_crawls` : ils attachent le trafic
-  sur une fenêtre courte. Un 0 impression dans leur sortie ne veut PAS dire « sans trafic » —
-  ça peut être une page morte depuis longtemps. Toujours recroiser les candidates avec la
-  fenêtre 16 mois avant de conclure qu'une 404 est du bruit.
+- Piège à connaître sur `compare_crawls` : il attache les impressions des 28 jours finissant
+  hier. Un 0 impression dans sa sortie ne veut PAS dire « sans trafic » : ça peut être une
+  page morte depuis longtemps. Toujours recroiser les candidates avec la fenêtre 16 mois
+  avant de conclure qu'une 404 est du bruit. `build_redirect_plan` pèse déjà le trafic
+  perdu sur 16 mois (clics + impressions).
 
 ### 3. Les 404 que le crawl NE VOIT PAS (orphelines, anciennes URLs, backlinks)
 
@@ -87,8 +90,8 @@ La brique qui rattrape le Piège 1. Deux façons :
 - **Via le MCP** : `build_redirect_plan` en mode auto intègre le **registre GSC** : les URLs
   que la Search Console a remontées et qui ne sont plus dans les pages vivantes du crawl.
   Marquées « à vérifier (orpheline GSC) » car déduites de l'absence, pas d'un test HTTP.
-  Paramètre `min_impressions` pour couper le bruit, `include_gsc_registry: false` pour ne
-  garder que le crawl.
+  Paramètre `min_clicks` (clics cumulés sur 16 mois) pour couper le bruit,
+  `include_gsc_registry: false` pour ne garder que le crawl.
 
 **Règle d'or : le crawl-vivant est la seule source de vérité pour « morte ou vivante ».** Le
 registre GSC liste les URLs à trafic, vivantes ET mortes mélangées. Ne JAMAIS déduire qu'une
@@ -101,7 +104,7 @@ alors que 90 % des pages étaient bien vivantes (statut 200) — seules trois fe
 changé de slug. Confirmer les cas ambigus avec `list_crawl_pages` (search sur le chemin) ou
 `inspect_url` avant de rediriger.
 - **Directement dans la Search Console, au besoin** (quand on veut la liste que Google
-  lui-même qualifie de 404, y compris ce que le stockage n'a pas encore) :
+  lui-même qualifie de 404, y compris les URLs sans impression, que l'API Performance ne rend pas) :
   - *Indexation > Pages > « Introuvable (404) »* : la liste autoritaire des URLs que Google
     a tenté d'indexer et a reçues en 404. C'est là que sortent les URLs pointées par des
     backlinks externes ou d'anciennes URLs jamais recrawlées côté site.
@@ -140,7 +143,7 @@ Dans l'ordre :
    `compare_crawls`. Il isole ce qui s'est cassé entre les deux crawls, la cause la plus
    probable étant une seule (changement d'arborescence, slugs modifiés, migration).
 4. **Search Console directe** (brique 3, au besoin) : si l'utilisateur soupçonne des 404
-   que même le registre stocké ne couvre pas (backlinks récents, URLs jamais recrawlées),
+   que même le registre GSC ne couvre pas (backlinks récents, URLs jamais recrawlées),
    l'orienter vers *Indexation > Pages > Introuvable (404)* et lui demander d'en coller la
    liste ; la passer ensuite à `build_redirect_plan` via le paramètre `urls`.
 

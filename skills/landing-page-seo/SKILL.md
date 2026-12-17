@@ -123,7 +123,8 @@ Une landing sans mesure est un pari. Si le MCP est connecté, terminer par :
 1. `track-keywords-tool` : mettre la requête cible + 2-3 variantes sous surveillance
    quotidienne (rattacher au cluster si pertinent).
 2. Dire à l'utilisateur quand et comment vérifier : sous 2-4 semaines,
-   `get_tracked_positions` pour la position, `get_analytics_history` pour les clics — et
+   `get_tracked_positions` pour la position, `get_search_queries` (paramètre `url`) pour
+   les clics de la page (`get_analytics_history` ne donne que le site entier), et
    proposer d'itérer sur le title si la page ranke sans cliquer.
 
 ## Checklist finale avant livraison

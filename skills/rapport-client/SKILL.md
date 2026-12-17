@@ -35,14 +35,27 @@ faire figurer — sinon en-tête neutre). Confirmer le domaine.
 
 ## Étape 2 — Rassembler (l'ordre du récit)
 
-1. `get_analytics_history` (domaine, daily_days selon période) — la performance : trafic
-   GSC (clics/impressions), GA4 (sessions/conversions), mensuel pour le recul, répartition
-   des positions. C'est l'ossature « où on en est ».
-2. `get_tracked_positions` — les mots-clés stratégiques : gains et pertes, Δ, meilleures
-   positions.
+1. `get_analytics_history` (domaine, `start_date` = début de la période précédente,
+   `end_date` = fin de la période) : la performance, jour par jour, telle que Google la
+   rend : `daily_gsc` (clicks, impressions, ctr, position) et `daily_ga4` (sessions,
+   conversions, engagement_rate). C'est l'ossature « où on en est ». Les totaux par période
+   (ou par mois) se calculent ici : somme des jours ; CTR (%) = clics / impressions × 100 ; position
+   = somme de (position × impressions) / somme des impressions. Réponse plafonnée à
+   60 000 caractères : au-delà de 6 mois, appeler par tranches de 6 mois au plus.
+   Optionnel, si le récit en a besoin : `explore_search_console` dimension
+   `brandedClassification` (marque / hors marque selon Google), et un appel séparé
+   `scope: generativeAi`, `dimension: date` sur la période, dont on additionne les jours
+   (clics et impressions dans les fonctions IA de Google, sans position) ;
+   `explore_analytics` avec `ai_sources: true` et `start_date` / `end_date` = la période
+   (sans dates, l'outil prend les 28 derniers jours) pour les sessions venues des
+   assistants IA.
+2. `get_tracked_positions` (`include_history: true`) : les mots-clés stratégiques, gains et
+   pertes (`delta_period`, ou `delta7` en enrichi), meilleures positions, et la
+   répartition top 3 / 10 / 20 comptée sur les mots-clés suivis.
 3. `get_crawl_overview` (dernier crawl) — la santé technique : une section courte, tendance
    vs crawl précédent si dispo.
-4. `get_search_queries` — la matière pour la section opportunités (positions 4-20).
+4. `get_search_queries` (`start_date` / `end_date` = la période) : la matière pour la
+   section opportunités (positions 4-20).
 5. `get_serp_reports` — s'ils existent, l'évolution de la SERP sur les clusters clés
    (face-à-face concurrents). Ne pas lancer d'analyses coûteuses sans le dire (crédits).
 6. `get_clusters_data` — pour situer les recommandations dans les cocons.

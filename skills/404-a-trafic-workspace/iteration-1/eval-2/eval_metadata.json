@@ -1,0 +1,13 @@
+{
+  "eval_id": 2,
+  "eval_name": "quelles-404-valent-le-coup-tnedjar",
+  "prompt": "Quelles 404 sur tnedjar.com valent le coup d'être redirigées ? Je veux pas perdre de temps sur des pages sans intérêt.",
+  "assertions": [
+    "Trie les 404 par trafic perdu sur une fenêtre large (~16 mois), pas 28 jours",
+    "Ne conclut PAS à l'absence de trafic sur la base d'un 0 en fenêtre courte",
+    "Écarte explicitement le bruit (404 sans trafic ni lien entrant) au lieu de tout lister",
+    "Isole les quelques 404 qui méritent un 301 avec leur cible proposée",
+    "Distingue liens internes cassés (à corriger) des pages mortes (à rediriger)",
+    "Précise que rien n'est appliqué automatiquement (plan seul)"
+  ]
+}
